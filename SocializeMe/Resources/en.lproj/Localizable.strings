@@ -1,0 +1,59 @@
+/* 
+  Localizable.strings
+  SocializeMe
+
+  Created by Hunter Freas on 03.10.25.
+  
+*/
+
+// MARK: - Onboarding questionare
+// MARK: Goals
+"goalSmallTalk" = "Small talk";
+"goalMakeCasualFriends" = "Casual friends";
+"goalImproveCurrentFriendships" = "Improve current friendships";
+"goalImproveAssertiveness" = "Improve assertiveness";
+
+// MARK: Social activities
+"socialActivityFrequency" = "How frequently do you currently engage with others?";
+"socialActivityColleagues" = "Engaging with colleagues";
+"socialActivitySchoolFriends" = "Engaging with schoolmates";
+"socialActivityMeetup" = "At meetups";
+"socialActivityChurch" = "At church";
+"socialActivityLocalClub" = "At local club";
+"socialActivityOnlineCommunity" = "In online communities";
+"socialActivityOther" = "Other (please specify)";
+
+// MARK: Social levels
+"socialLevelIntroExtro" = "Do you see yourself as more introverted or extroverted?";
+"socialLevelDesiredCommitments" = "How many social commitments per week would you like? (1–5)";
+"socialLevelAssertiveness" = "How assertive are you at asking others to hang out? (1–10)";
+
+// MARK: Hobbies
+"hobbySports" = "Sports";
+"hobbyMusic" = "Music";
+"hobbyArt" = "Art";
+"hobbyReading" = "Reading";
+"hobbyGaming" = "Gaming";
+"hobbyCooking" = "Cooking";
+"hobbyTravel" = "Travel";
+"hobbyFitness" = "Fitness";
+"hobbyVolunteering" = "Volunteering";
+"hobbyOther" = "Other (please specify)";
+
+// MARK: More about you
+"moreAboutYouFreeText" = "Tell us more about yourself";
+
+// MARK: Comfort zone
+"comfortZone1" = "I prefer to stay in my comfort zone";
+"comfortZone2" = "A small push outside my comfort zone";
+"comfortZone3" = "A moderate push outside my comfort zone";
+"comfortZone4" = "A strong push outside my comfort zone";
+"comfortZone5" = "I want to be pushed to my limits";
+
+// MARK: Barriers
+"barrierTime" = "Lack of time";
+"barrierConfidence" = "Lack of confidence";
+"barrierOpportunities" = "Lack of opportunities";
+"barrierStartingConversations" = "Difficulty starting conversations";
+"barrierReachingOut" = "Difficulty reaching out";
+"barrierMaintainingConversations" = "Difficulty maintaining conversations";

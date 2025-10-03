@@ -3,4 +3,52 @@
    uuid = "7C156D07-2289-4461-AFCA-346DE0153A96"
    type = "1"
    version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "697C0AB8-5A24-40CA-8826-AA15BAEAB69A"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "SocializeMe/Views/Onboarding/views/OnboardingVM.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "97"
+            endingLineNumber = "97"
+            landmarkName = "navigateBackward()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "697C0AB8-5A24-40CA-8826-AA15BAEAB69A - 7866c1604b98d580"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "SocializeMe.OnboardingVM.navigateBackward() -&gt; ()"
+                  moduleName = "SocializeMe.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/hunterfreas/Documents/XCode%20Projects/SocializeMe/SocializeMe/Views/Onboarding/views/OnboardingVM.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "97"
+                  endingLineNumber = "97">
+               </Location>
+               <Location
+                  uuid = "697C0AB8-5A24-40CA-8826-AA15BAEAB69A - 7866c1604b98d580"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "SocializeMe.OnboardingVM.navigateBackward() -&gt; ()"
+                  moduleName = "SocializeMe.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/hunterfreas/Documents/XCode%20Projects/SocializeMe/SocializeMe/Views/Onboarding/views/OnboardingVM.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "97"
+                  endingLineNumber = "97">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
 </Bucket>

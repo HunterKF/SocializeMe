@@ -13,13 +13,31 @@ final class OnboardingVM: ObservableObject {
     @Published var loading: Bool = false
     @Published var error: Bool = false
     
-    @Published var selectedGoals: Set<InputOption> = []
+    @Published var selectedGoals: Set<InputSelectable> = []
     @Published var goalFurtherDetails: String = ""
     
-    @Published var selectedSocialActivities: InputOption?
+    @Published var selectedSocialActivities: InputSelectable?
     @Published var socialActivityFurtherDetails: String = ""
     
-    let questions = QuestionTypes.allCases
+    let questions = QuestionType.allCases
+    @Published var currentQuestion: QuestionType = .goals
+    
+    var totalProgress: Double {
+        Double(questions.count)
+    }
+    
+    var progress: Double {
+        guard let idx = questions.firstIndex(of: currentQuestion) else { return 0 }
+        return Double(idx + 1)
+    }
+    
+    var isFirstQuestion: Bool {
+        return currentQuestion == questions.first
+    }
+    
+    var isLastQuestion: Bool {
+        return currentQuestion == questions.last
+    }
     
     var goalInputs: [InputSection] {
         [
@@ -67,5 +85,18 @@ final class OnboardingVM: ObservableObject {
                 )
             )))
         ]
+    }
+    
+    func navigateForward() {
+        guard let index = questions.firstIndex(of: currentQuestion), index < questions.count - 1 else { return }
+        let nextQuestion = questions[index.advanced(by: 1)]
+        currentQuestion = nextQuestion
+    }
+    
+    func navigateBackward() {
+        guard let index = questions.firstIndex(of: currentQuestion), index > 0 else { return }
+        
+        let previousQuestion = questions[index.advanced(by: -1)]
+        currentQuestion = previousQuestion
     }
 }

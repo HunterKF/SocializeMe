@@ -13,12 +13,30 @@ struct OnboardingView: View {
     
     var body: some View {
         Form {
-            ForEach(viewModel.questions) { question in
-                switch question {
-                case .goals:
-                    goalView
-                case .socialActivity:
-                    socialActivityView
+            ProgressView(value: viewModel.progress, total: viewModel.totalProgress)
+                .progressViewStyle(LinearProgressViewStyle(tint: Color.blue))
+            switch viewModel.currentQuestion {
+            case .goals:
+                goalView
+            case .socialActivity:
+                socialActivityView
+            default:
+                Text("Not implemented")
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .bottomBar) {
+                HStack {
+                    if !viewModel.isFirstQuestion {
+                        Button("Back") {
+                            viewModel.navigateBackward()
+                        }
+                    }
+                    
+                    Spacer()
+                    Button(viewModel.isLastQuestion ? "Finish" : "Next") {
+                        viewModel.isLastQuestion ? print("Finished") : viewModel.navigateForward()
+                    }
                 }
             }
         }
@@ -27,6 +45,7 @@ struct OnboardingView: View {
     @ViewBuilder
     private var goalView: some View {
         GenericSectionView(sections: viewModel.goalInputs)
+            
     }
     
     @ViewBuilder

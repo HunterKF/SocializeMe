@@ -60,8 +60,8 @@ private struct SingleSelect: View {
     
     let title: String
     let description: String?
-    @Binding var selection: InputOption?
-    let options: [InputOption]
+    @Binding var selection: InputSelectable?
+    let options: [InputSelectable]
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -88,8 +88,8 @@ private struct SingleSelect: View {
 private struct MultiSelect: View {
     let title: String
     let description: String?
-    @Binding var selection: Set<InputOption>
-    let options: [InputOption]
+    @Binding var selection: Set<InputSelectable>
+    let options: [InputSelectable]
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

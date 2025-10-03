@@ -8,43 +8,25 @@
 import Foundation
 import SwiftUI
 
-enum QuestionTypes: Hashable, CaseIterable, Identifiable {
+enum QuestionType: Hashable, CaseIterable {
     case goals
     case socialActivity
-    // TODO: Implement steps
-    var id: String {
-        switch self {
-        case .goals: return "goals"
-        case .socialActivity: return "socialActivity"
-        }
-    }
+    case socialLevel
+    case hobbies
+    case comfortZone
+    case barriers
+    case additionalInfo
 }
 
-//struct AnswerOption: Identifiable, Hashable, Codable {
-//    var id: UUID = UUID()
-//    let value: AnswerValue
-//    let optionType: OptionType
-//}
-
-enum AnswerValue: Equatable, Hashable, Codable {
-    case text(String)
-    case number(Int)
-}
-
-// MARK: - Answer option types
-enum GoalOptions: String, Codable, CaseIterable, Hashable {
+enum GoalOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
     // goals
     case goalSmallTalk
     case goalMakeCasualFriends
     case goalImproveCurrentFriendships
     case goalImproveAssertiveness
-    
-    func toInputOption() -> InputOption {
-        return InputOption(label: self.rawValue)
-    }
 }
 
-enum SocialActivityOptions: String, Codable, CaseIterable, Hashable {
+enum SocialActivityOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
     case socialActivityFrequency
     case socialActivityColleagues
     case socialActivitySchoolFriends
@@ -52,63 +34,46 @@ enum SocialActivityOptions: String, Codable, CaseIterable, Hashable {
     case socialActivityChurch
     case socialActivityLocalClub
     case socialActivityOnlineCommunity
-    
-    func toInputOption() -> InputOption {
-        return InputOption(label: self.rawValue)
-    }
-}
-// MARK: - Input
-struct InputSection: Identifiable {
-    let id: String
-    let title: String
-    let description: String?
-    let items: [InputItem]
+    case socialActivityOther
 }
 
-struct InputItem: Identifiable {
-    let id: String
-    let type: InputType
-    init(id: String, type: InputType) {
-            self.id = id
-            self.type = type
-        }
+enum SocialLevelOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
+    case socialLevelIntroExtro // introvert vs extrovert
+    case socialLevelDesiredCommitments // 1–5 per week
+    case socialLevelAssertiveness // 1–10 scale
 }
 
-enum InputType {
-    case nonMutable(NonMutableInputType)
-    case base(BaseInputType)
-    case extended(ExtendedInputType)
-    case custom(CustomInputType)
+enum HobbyOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
+    case hobbySports
+    case hobbyMusic
+    case hobbyArt
+    case hobbyReading
+    case hobbyGaming
+    case hobbyCooking
+    case hobbyTravel
+    case hobbyFitness
+    case hobbyVolunteering
+    case hobbyOther
 }
 
-// MARK: - Non mutable input types
-enum NonMutableInputType {
-    case text(value: String)
-    case number(value: Int)
-    case date(value: Date)
+enum MoreAboutYouOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
+    case moreAboutYouFreeText
 }
 
-// MARK: - Base Input Types (Your core types)
-enum BaseInputType {
-    case singleSelect(title: String, description: String? = nil, selection: Binding<InputOption?>, options: [InputOption])
-    case multiSelect(title: String, description: String? = nil, selection: Binding<Set<InputOption>>, options: [InputOption])
-    case textField(title: String, description: String? = nil, value: Binding<String>)
+enum ComfortZoneOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
+    // scale 1–5 for how much the user wants to be pushed out of their comfort zone
+    case comfortZone1 // very little push
+    case comfortZone2
+    case comfortZone3
+    case comfortZone4
+    case comfortZone5 // maximum push
 }
 
-// MARK: - Extended Input Types (Optional advanced types)
-enum ExtendedInputType {
-    case slider(title: String, description: String? = nil, range: ClosedRange<Int>, step: Int = 1, value: Binding<Int>)
-    case datePicker(title: String, description: String? = nil, selection: Binding<Date>)
-    case toggle(title: String, description: String? = nil, isOn: Binding<Bool>)
-}
-
-// MARK: - Custom Input Types (Your app-specific types)
-enum CustomInputType {
-    case rating(title: String, description: String? = nil, rating: Binding<Int>, maxRating: Int = 5)
-    case colorPicker(title: String, description: String? = nil, color: Binding<Color>)
-}
-
-struct InputOption: Codable, Hashable {
-    var id: UUID = UUID()
-    var label: String
+enum BarrierOptions: String, Codable, CaseIterable, Hashable, InputOptionConvertible {
+    case barrierTime
+    case barrierConfidence
+    case barrierOpportunities
+    case barrierStartingConversations
+    case barrierReachingOut
+    case barrierMaintainingConversations
 }
